@@ -1,5 +1,6 @@
 #include "program.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 typedef struct {
@@ -73,6 +74,8 @@ int main() {
     }
 
     const int distance = run_program(program);
+    if (test->optimize)
+      free(program);
 
     if (distance != test->expected_distance) {
       fail = true;

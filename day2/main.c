@@ -1,5 +1,6 @@
 #include "program.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 int main(int argc, char **argv) {
   if (argc != 2) {
@@ -14,6 +15,11 @@ int main(int argc, char **argv) {
     return 1;
   }
 
-  int result = run_program(program);
+  char *optimized_program;
+  optimize_program(program, &optimized_program);
+
+  int result = run_program(optimized_program);
   printf("Completed %s. Total distance traveled: %d\n", program_path, result);
+
+  free(optimized_program);
 }
