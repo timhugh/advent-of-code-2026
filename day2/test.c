@@ -32,6 +32,24 @@ const test_t tests[] = {
         .expected_program = "rrbbyy",
         .expected_distance = 32,
     },
+    {
+        .program = "vrvbvg",
+        .optimize = true,
+        .expected_program = "rvvvbg",
+        .expected_distance = 33,
+    },
+    {
+        .program = "groovyyoyo",
+        .optimize = true,
+        .expected_program = "rvgyyyoooo",
+        .expected_distance = 55,
+    },
+    {
+        .program = "roygbvroygbvroygbv",
+        .optimize = true,
+        .expected_program = "rrrvvvbbbgggyyyooo",
+        .expected_distance = 103,
+    },
 };
 
 int main() {
@@ -43,7 +61,7 @@ int main() {
 
     char *program;
     if (test->optimize) {
-      program = optimize_program(test->program);
+      optimize_program(test->program, &program);
       if (strcmp(test->expected_program, program) != 0) {
         fail = true;
         fprintf(stderr, "case %d: expected '%s' got '%s'\n", i,
@@ -54,7 +72,7 @@ int main() {
       program = test->program;
     }
 
-    const int distance = run_program(test->program);
+    const int distance = run_program(program);
 
     if (distance != test->expected_distance) {
       fail = true;

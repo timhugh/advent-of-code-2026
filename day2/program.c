@@ -1,5 +1,6 @@
 #include "program.h"
 #include <ctype.h>
+#include <limits.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -16,8 +17,8 @@ int get_distance(char from, char to) {
 
   // some systems use signed chars by default, so we explicitly convert to
   // prevent negative indices
-  int wp_from = waypoints[(unsigned char)from];
-  int wp_to = waypoints[(unsigned char)to];
+  int wp_from = waypoint_indices[(unsigned char)from];
+  int wp_to = waypoint_indices[(unsigned char)to];
 
   // modulo operator in C is actually a remainder operator. by adding from and
   // taking the remainder a second time, we'll always get a positive number
@@ -25,6 +26,7 @@ int get_distance(char from, char to) {
   return ((wp_to - wp_from) % wp_max + wp_max) % wp_max;
 }
 
+// Iterate through the program and return the resulting distance traveled.
 int run_program(const char *program) {
   size_t program_len = strlen(program);
   int total_distance = 0;
@@ -42,7 +44,35 @@ int run_program(const char *program) {
   return total_distance;
 }
 
-char *optimize_program(const char *program) {}
+void optimize_program(const char *program, char **out) {
+  size_t program_len = strlen(program);
+  *out = malloc(program_len * sizeof(**out));
+
+  int available_moves[UCHAR_MAX + 1] = {
+      ['r'] = 0, ['o'] = 0, ['y'] = 0, ['g'] = 0, ['b'] = 0, ['v'] = 0,
+  };
+  for (size_t i = 0; i < program_len; i++) {
+    char move = program[i];
+    available_moves[move]++;
+  }
+
+  char current = 'r';
+  size_t out_index = 0;
+
+  for (size_t i = 0; i < program_len; i++) {
+    for (size_t j = 0; j < wp_max; j++) {
+      int idx = (waypoint_indices[current] - j + wp_max) % wp_max;
+      char move = waypoints[idx];
+
+      if (available_moves[move] > 0) {
+        (*out)[out_index++] = move;
+        available_moves[move]--;
+        current = move;
+        break;
+      }
+    }
+  }
+}
 
 char *read_file(const char *path) {
   FILE *file = fopen(path, "rb");
@@ -73,9 +103,9 @@ char *read_file(const char *path) {
   }
 
   size_t bytes_read = fread(buffer, 1, file_len, file);
+  fclose(file);
   if (bytes_read != file_len) {
     perror("fread");
-    fclose(file);
     return NULL;
   }
 
