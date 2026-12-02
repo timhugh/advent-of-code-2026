@@ -1,0 +1,7 @@
+CompileFlags:
+  Add: [-std=c23]
+  CompilationDatabase: build/
+
+Index:
+  Background: Build
+  StandardLibrary: true
