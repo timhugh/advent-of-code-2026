@@ -1,8 +1,36 @@
-#include "day2.h"
 #include <ctype.h>
+#include <limits.h>
 #include <stdio.h>
 
+constexpr int waypoints[UCHAR_MAX + 1] = {
+    ['r'] = 0, ['o'] = 1, ['y'] = 2, ['g'] = 3, ['b'] = 4, ['v'] = 5,
+};
+constexpr int wp_max = 5;
+
+// To get the distance from one waypoint to another, we can just take the
+// difference and modulo.
+static inline int get_distance(char from, char to) {
+  // if we're traveling to the same color, we want to loop the entire array
+  // instead of just returning 0
+  if (from == to) {
+    return wp_max;
+  }
+
+  // some systems use signed chars by default, so we explicitly convert to
+  // prevent negative indices
+  int wp_from = waypoints[(unsigned char)from];
+  int wp_to = waypoints[(unsigned char)to];
+
+  // modulo operator in C is actually a remainder operator. by adding from and
+  // taking the remainder a second time, we'll always get a positive number
+  // between 0 and wp_max
+  return (wp_to % wp_from + wp_from) % wp_from;
+}
+
 int main(int argc, char **argv) {
+  /*
+   * Step 1: Open our input program file
+   */
   if (argc != 2) {
     fprintf(stderr, "first argument must be a path to robot program file\n");
     return 1;
@@ -14,6 +42,10 @@ int main(int argc, char **argv) {
     return 1;
   }
 
+  /*
+   * Step 2: Iterate over each character in the file and accumulate distance as
+   * we go
+   */
   char buf[2];
   int total_distance = 0;
   char current = 'r';
@@ -25,8 +57,6 @@ int main(int argc, char **argv) {
 
     int distance = get_distance(current, next);
     total_distance += distance;
-    printf("distance from %c to %c: %d (total %d)\n", current, next, distance,
-           total_distance);
     current = next;
   }
 
