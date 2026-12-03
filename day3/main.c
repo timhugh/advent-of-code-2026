@@ -50,6 +50,14 @@ int main(int argc, char **argv) {
   }
   fclose(file);
 
+  if (map.width * map.height != offset) {
+    fprintf(
+        stderr,
+        "invalid map! %zu map cells were read, but the map is %zu x %zu (aka "
+        "%zu cells)\n",
+        offset, map.width, map.height, map.width * map.height);
+  }
+
   unsigned int square_count = count_all_squares(&map, '#');
   printf("map %s contains %d squares\n", map_path, square_count);
 }
