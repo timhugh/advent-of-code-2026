@@ -60,4 +60,5 @@ int main(int argc, char **argv) {
 
   unsigned int square_count = count_all_squares(&map, '#');
   printf("map %s contains %d squares\n", map_path, square_count);
+  free(map.cells);
 }
