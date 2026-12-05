@@ -1,3 +1,4 @@
+#include "barcode_resolver.h"
 #include <_string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,8 +28,7 @@ int main(int argc, char **argv) {
       while (new_capacity <= barcode_capacity) {
         new_capacity *= 2;
       }
-      char **new_barcodes =
-          realloc(barcodes, new_capacity * sizeof(**new_barcodes));
+      char **new_barcodes = realloc(barcodes, new_capacity * sizeof(char *));
       if (!new_barcodes) {
         fprintf(stderr, "failed to allocate memory for barcodes\n");
         if (barcodes)
@@ -39,12 +39,22 @@ int main(int argc, char **argv) {
       barcodes = new_barcodes;
       barcode_capacity = new_capacity;
     }
-
-    barcodes[barcode_count++] = strdup(buf);
+    char *copy = malloc((max_barcode_length + 1) * sizeof(*copy));
+    size_t len = strcspn(buf, "\n");
+    memcpy(copy, buf, len);
+    copy[len] = '\0';
+    barcodes[barcode_count++] = copy;
   }
 
-  printf("read %zu barcodes\n", barcode_count);
+  unsigned int total_num_instructions = 0;
   for (size_t i = 0; i < barcode_count; i++) {
-    printf("%s\n", barcodes[i]);
+    char instructions[max_barcode_length];
+    char resolved[max_barcode_length];
+    unsigned int num_instructions =
+        find_optimal_instructions(barcodes[i], instructions, resolved);
+    total_num_instructions += num_instructions;
+    printf("solved '%s': instructions '%s' (%d) produced '%s'\n", barcodes[i],
+           instructions, num_instructions, resolved);
   }
+  printf("Total number of instructions: %d\n", total_num_instructions);
 }

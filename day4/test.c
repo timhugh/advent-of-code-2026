@@ -35,7 +35,7 @@ int main() {
       sizeof(resolver_test_cases) / sizeof(resolver_test_case_t);
   for (size_t i = 0; i < num_resolver_test_cases; i++) {
     resolver_test_case_t *test = &resolver_test_cases[i];
-    char resolved[max_instruction_length];
+    char resolved[max_barcode_length];
     if (!test_instructions(test->barcode, test->instructions, resolved)) {
       fail = true;
       fprintf(stderr, "barcode %s: instructions %s do not match\n",
@@ -53,8 +53,8 @@ int main() {
   for (size_t i = 0; i < num_solver_test_cases; i++) {
     solver_test_case_t *test = &solver_test_cases[i];
 
-    char instructions[max_instruction_length];
-    char output[max_instruction_length];
+    char instructions[max_barcode_length];
+    char output[max_barcode_length];
     unsigned int num_instructions =
         find_optimal_instructions(test->barcode, instructions, output);
     if (num_instructions != test->expected_num_instructions) {

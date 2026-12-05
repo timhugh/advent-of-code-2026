@@ -9,7 +9,7 @@
 static const unsigned char characters[] = {'r', 'o', 'y', 'g', 'b', 'v'};
 static const int num_characters = 6;
 // arbitrarily chosen and hopefully we never make it that far
-static const int max_instruction_length = 16;
+static const int max_barcode_length = 16;
 
 static inline bool test_instructions(const char *input,
                                      const char *instructions, char *resolved) {
@@ -38,7 +38,7 @@ static inline unsigned int find_optimal_instructions(const char *barcode,
                                                      char *resolved_out) {
   size_t num_instructions = 1;
   size_t num_combinations = 1;
-  for (; num_instructions <= max_instruction_length; num_instructions++) {
+  for (; num_instructions <= max_barcode_length; num_instructions++) {
     instructions_out[num_instructions] = '\0';
     num_combinations *= num_characters;
 
