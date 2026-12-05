@@ -50,9 +50,8 @@ int main(int argc, char **argv) {
 
   unsigned int total_num_instructions = 0;
   for (size_t i = 0; i < barcode_count; i++) {
-    char instructions[max_barcode_length];
-    unsigned int num_instructions = find_optimal_instructions(
-        barcodes[i], max_barcode_length, instructions);
+    unsigned int num_instructions =
+        find_optimal_instructions(barcodes[i], max_barcode_length);
     total_num_instructions += num_instructions;
   }
   printf("Total number of instructions: %d\n", total_num_instructions);

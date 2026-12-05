@@ -47,9 +47,8 @@ int main(int argc, char **argv) {
 
   printf("read barcode of length %zu\n", barcode_length);
 
-  char instruction[barcode_length];
   unsigned int num_instructions =
-      find_optimal_instructions(barcode, barcode_length, instruction);
+      find_optimal_instructions(barcode, barcode_length);
 
-  printf("Found solution '%s' (length %d)\n", instruction, num_instructions);
+  printf("Found solution of length %d\n", num_instructions);
 }
