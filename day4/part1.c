@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+constexpr size_t max_barcode_length = 16;
+
 int main(int argc, char **argv) {
   if (argc != 2) {
     fprintf(stderr, "first argument must be a path to an ids file\n");
@@ -49,12 +51,9 @@ int main(int argc, char **argv) {
   unsigned int total_num_instructions = 0;
   for (size_t i = 0; i < barcode_count; i++) {
     char instructions[max_barcode_length];
-    char resolved[max_barcode_length];
-    unsigned int num_instructions =
-        find_optimal_instructions(barcodes[i], instructions, resolved);
+    unsigned int num_instructions = find_optimal_instructions(
+        barcodes[i], max_barcode_length, instructions);
     total_num_instructions += num_instructions;
-    printf("solved '%s': instructions '%s' (%d) produced '%s'\n", barcodes[i],
-           instructions, num_instructions, resolved);
   }
   printf("Total number of instructions: %d\n", total_num_instructions);
 }
