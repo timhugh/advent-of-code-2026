@@ -21,8 +21,6 @@ static inline bool test_length(const char *barcode, size_t length) {
     instructions_out[i] = '\0';
   }
 
-  size_t positions_assigned = 0;
-
   // iterate over the barcode and the instructions together backfilling known
   // characters into the solution until we encounter a conflict
   const char *current_barcode = barcode;
@@ -40,7 +38,6 @@ static inline bool test_length(const char *barcode, size_t length) {
       // if there's no character in the solution yet, put the current barcode
       // character in that position
       instructions_out[instruction_idx] = *current_barcode;
-      positions_assigned++;
     } else if (instructions_out[instruction_idx] != *current_barcode) {
       // if there's already a character in the instruction and it doesn't match,
       // then this length doesn't work
